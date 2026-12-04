@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "checks": [
+    "create calendar",
+    "cross-session guest note",
+    "sticker and free wrap",
+    "owner filled count",
+    "story PNG generation",
+    "daily reminder ICS download",
+    "owner reads arrived note",
+    "unrelated session cannot read note",
+    "mobile 390px no horizontal overflow",
+    "no JavaScript errors",
+    "parallel requests retain one owner identity"
+  ],
+  "storyDimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "reminderFilename": "advent-reminders.ics",
+  "mobileOverflow": false,
+  "ownerIdentityCount": 1,
+  "errors": []
+}

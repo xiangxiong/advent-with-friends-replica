@@ -22,7 +22,7 @@ async function handle(request: Request): Promise<Response> {
   const pathname = url.pathname.replace(/\/$/, "") || "/";
   const source = (pages as Record<string, string>)[pathname];
   if (source) {
-    const html = source.replaceAll("https://adventwithfriends.com", url.origin);
+    const html = source.replaceAll("https://adventwithfriends.team", url.origin);
     const headers = new Headers({
       "content-type": "text/html; charset=utf-8",
       "cache-control": "no-store",

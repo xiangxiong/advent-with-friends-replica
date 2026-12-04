@@ -5,6 +5,8 @@ import { handleReplicaExtras } from "@/lib/replica-extras";
 
 export const dynamic = "force-dynamic";
 
+const PVUV_ANALYTICS_SCRIPT = '<script defer src="https://www.pvuv.ai/f.js" data-site="CVDf9ETc" data-api="https://in.pvuv.ai"></script>';
+
 async function handle(request: Request): Promise<Response> {
   const url = new URL(request.url);
   if (env.DB) {
@@ -22,7 +24,9 @@ async function handle(request: Request): Promise<Response> {
   const pathname = url.pathname.replace(/\/$/, "") || "/";
   const source = (pages as Record<string, string>)[pathname];
   if (source) {
-    const html = source.replaceAll("https://adventwithfriends.team", url.origin);
+    const html = source
+      .replaceAll("https://adventwithfriends.team", url.origin)
+      .replace("</head>", `${PVUV_ANALYTICS_SCRIPT}\n</head>`);
     const headers = new Headers({
       "content-type": "text/html; charset=utf-8",
       "cache-control": "no-store",

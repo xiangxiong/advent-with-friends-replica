@@ -1,0 +1,51 @@
+{
+  "base_url": "http://127.0.0.1:5178",
+  "games": {
+    "catch": {
+      "started": true,
+      "pointer_moves": 57,
+      "score": 4,
+      "ended": true,
+      "end_text": "4 gifts"
+    },
+    "pop": {
+      "started": true,
+      "successful_pointer_hits": 2,
+      "score": "Score 2 Misses 0/5",
+      "ended": true,
+      "end_text": "2 points"
+    },
+    "match": {
+      "started": true,
+      "mismatch_recovered": true,
+      "matched_pairs": 8,
+      "ended": true,
+      "end_text": "9 moves (7s)"
+    },
+    "words": {
+      "started": true,
+      "wrong_answer_rejected": true,
+      "correct_answers": 8,
+      "ended": true,
+      "end_text": "8/8 words"
+    }
+  },
+  "mobile": {
+    "width": 390,
+    "client_width": 390,
+    "document_width": 390,
+    "body_width": 390,
+    "gift_count": 24,
+    "form_visible": true,
+    "table": [
+      {
+        "width": 354,
+        "scroll_width": 354,
+        "overflow_x": "auto"
+      }
+    ]
+  },
+  "console_errors": [],
+  "blocked_external_requests": [],
+  "passed": true
+}

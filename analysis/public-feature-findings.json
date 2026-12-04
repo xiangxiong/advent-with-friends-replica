@@ -1,0 +1,177 @@
+{
+  "origin": "https://adventwithfriends.com",
+  "observed_version": "v367",
+  "source_bundle": "/_s/94b2eaba1257.js",
+  "style_bundle": "/_s/b95059fc8ed5.css",
+  "read_only_research": true,
+  "routes": [
+    "/",
+    "/about",
+    "/advent-calendar-for-best-friend",
+    "/advent-calendar-for-boyfriend",
+    "/advent-calendar-for-coworkers",
+    "/advent-calendar-for-friends",
+    "/advent-calendar-for-girlfriend",
+    "/advent-calendar-for-kids",
+    "/advent-calendar-for-mom",
+    "/advent-calendar-ideas-for-friends",
+    "/advent-calendar-note-ideas",
+    "/changelog",
+    "/contact",
+    "/cookie-policy",
+    "/digital-advent-calendar",
+    "/games",
+    "/group-advent-calendar",
+    "/help",
+    "/how-to-make-an-advent-calendar-online",
+    "/long-distance-advent-calendar",
+    "/online-advent-calendar",
+    "/pricing",
+    "/privacy-policy",
+    "/refund-policy",
+    "/terms",
+    "/calendar",
+    "/code"
+  ],
+  "features": {
+    "calendar": [
+      "24 doors",
+      "anonymous browser session without account",
+      "create name and theme",
+      "same-device calendars in local storage",
+      "10-character calendar code lookup",
+      "owner password and exact-name recovery",
+      "calendar delete",
+      "owner calendar theme change"
+    ],
+    "friend_notes": [
+      "one empty door selected automatically or manually",
+      "8 sticker types",
+      "sender name up to 20 characters",
+      "note text up to 200 characters",
+      "up to 3 notes per browser per target calendar",
+      "hide sender name",
+      "optional automatic reciprocal calendar creation",
+      "writer rereads and deletes own notes",
+      "owner hides/unhides note locally",
+      "special paid wrapping allows sharing occupied door",
+      "offline outbox and retry"
+    ],
+    "reveal": [
+      "local-time midnight unlock Dec 1 to 24",
+      "year derived from calendar created_at",
+      "owner-only reveal UI",
+      "past dates open after late-created notes"
+    ],
+    "sharing": [
+      "clipboard",
+      "SMS",
+      "WhatsApp",
+      "Telegram",
+      "X",
+      "Facebook",
+      "Threads",
+      "Web Share API",
+      "Story picture SVG-to-PNG download with calendar code",
+      "calendar reminders ICS and Google Calendar"
+    ],
+    "extras": [
+      "snowflake rewards",
+      "3 snowflake packs",
+      "Gold/Frost/Aurora paid wraps",
+      "deluxe gift designs",
+      "golden whole-calendar gift",
+      "personal AI song gift and sample audio",
+      "public comments and replies",
+      "help tickets saved to browser",
+      "Gift Catch game",
+      "Ornament Pop game",
+      "Stocking Match game",
+      "Merry Words game"
+    ],
+    "visual": {
+      "fonts": [
+        "Fraunces 700",
+        "Inter 400/600",
+        "Caveat 500"
+      ],
+      "themes": {
+        "ginger": "Gingerbread",
+        "snow": "Snowy",
+        "candy": "Candy cane",
+        "aurora": "Aurora Night",
+        "royal": "Royal Palace",
+        "plum": "Sugar Plum"
+      },
+      "gift_rendering": "procedural inline SVG ART in source bundle",
+      "backgrounds": [
+        "room-bg-l.fad70ead25.webp",
+        "room-bg-p.b13d6f53b5.webp"
+      ]
+    }
+  },
+  "backend_contract": {
+    "calendar_group": "cal",
+    "door_group": "door",
+    "gold_group": "gold",
+    "song_group": "song",
+    "door_fields": [
+      "to",
+      "from",
+      "text",
+      "d",
+      "k",
+      "w",
+      "sx",
+      "back",
+      "anon"
+    ],
+    "boards": [
+      "rec:<calendar id>",
+      "k:<calendar id>-2",
+      "k:<calendar id>-3",
+      "k:<calendar id>-gold",
+      "k:<calendar id>-s<door>"
+    ],
+    "note_index": "board entry score is parseInt(note.id,36); display converts back to base36 padded to 10 characters",
+    "interface_source": "_p_sdk.js",
+    "runtime_source": "_s_rt.js"
+  },
+  "not_established": [
+    "original backend implementation",
+    "original server enforcement of reveal privacy and quota, not directly exercised",
+    "payment completion or merchant credentials",
+    "original AI generation service/provider",
+    "all randomized/conditional A/B branch behavior"
+  ],
+  "source_urls": [
+    "https://adventwithfriends.com/",
+    "https://adventwithfriends.com/help",
+    "https://adventwithfriends.com/pricing",
+    "https://adventwithfriends.com/games",
+    "https://adventwithfriends.com/changelog",
+    "https://adventwithfriends.com/sitemap.xml"
+  ],
+  "feature_flags_observed": {
+    "owner_link": "implemented in source, currently OKON=false",
+    "security_questions": "implemented in source, currently sqArm() returns off",
+    "theme_changes": "rsArm() enabled in current source",
+    "native_payments": "requires an independent processor; not configured in replica",
+    "ai_song_generation": "requires an independent provider; not configured in replica"
+  },
+  "implemented_but_disabled_in_observed_source": [
+    "owner link with #owner token",
+    "3 security questions recovery"
+  ],
+  "independent_replica_changes": [
+    "all static assets and 3 font files localized",
+    "third-party advertising, analytics, and Turnstile removed",
+    "affiliate cards and product advertising disabled",
+    "embedded payment SDK disabled until independent service configured",
+    "locked-note cache bypassed to allow newly unlocked server-filtered notes to refresh",
+    "payment and AI unavailable messages made explicit",
+    "public visitor comments and other original user data not imported",
+    "GFS requests include x-aw-timezone for daily unlocks in the visitor time zone",
+    "matching a public calendar name never grants owner access; UI returns to verified owner password or private owner link recovery"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "root_cause": "Headless macOS Chrome supports native file sharing; the application correctly takes navigator.share rather than the image-overlay fallback.",
+  "application_change_required": false,
+  "native_branch": {
+    "image_loaded": true,
+    "canvas_blob_type": "image/png",
+    "canvas_blob_bytes": 1866943,
+    "navigator_share_called": true,
+    "overlay_count": 0
+  },
+  "fallback_branch": {
+    "navigator_canShare_forced_false_for_QA": true,
+    "overlay_visible": true,
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1866639,
+    "sha256": "a882eb4f068ceb7f856ac11dbab1051ba6389869614b4776e01379b01cf815e5",
+    "artifact": "analysis/calendar-story-independent.png"
+  },
+  "flow": [
+    "owner creates calendar through UI",
+    "independent guest fills door 1",
+    "owner reloads and sees 1/24",
+    "owner Story pic generates PNG"
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "paused": false,
+  "providers": [
+    "subotiz",
+    "paypal"
+  ],
+  "sub_providers": [
+    "subotiz",
+    "paypal"
+  ],
+  "products": [
+    {
+      "key": "sf20",
+      "name": "20 Snowflakes",
+      "price": 499,
+      "currency": "usd",
+      "price_text": "$4.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 20,
+      "guest": true,
+      "providers": [
+        "subotiz",
+        "paypal"
+      ]
+    },
+    {
+      "key": "sf45",
+      "name": "45 Snowflakes",
+      "price": 999,
+      "currency": "usd",
+      "price_text": "$9.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 45,
+      "guest": true,
+      "providers": [
+        "subotiz",
+        "paypal"
+      ]
+    },
+    {
+      "key": "sf100",
+      "name": "100 Snowflakes",
+      "price": 1999,
+      "currency": "usd",
+      "price_text": "$19.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 100,
+      "guest": true,
+      "providers": [
+        "subotiz",
+        "paypal"
+      ]
+    },
+    {
+      "key": "g799",
+      "name": "Golden calendar",
+      "price": 799,
+      "currency": "usd",
+      "price_text": "$7.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 20,
+      "guest": true,
+      "providers": [
+        "subotiz",
+        "paypal"
+      ]
+    },
+    {
+      "key": "sm999",
+      "name": "Song gift",
+      "price": 999,
+      "currency": "usd",
+      "price_text": "$9.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 60,
+      "guest": true,
+      "providers": [
+        "subotiz",
+        "paypal"
+      ]
+    },
+    {
+      "key": "sm699",
+      "name": "Song gift",
+      "price": 699,
+      "currency": "usd",
+      "price_text": "$6.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 60,
+      "guest": true,
+      "providers": [
+        "subotiz",
+        "paypal"
+      ]
+    },
+    {
+      "key": "wp1g",
+      "name": "Gold foil door",
+      "price": 299,
+      "currency": "usd",
+      "price_text": "$2.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 5,
+      "guest": true,
+      "providers": [
+        "subotiz",
+        "paypal"
+      ]
+    },
+    {
+      "key": "wp1f",
+      "name": "Frosted door",
+      "price": 499,
+      "currency": "usd",
+      "price_text": "$4.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 8,
+      "guest": true,
+      "providers": [
+        "subotiz",
+        "paypal"
+      ]
+    },
+    {
+      "key": "wp1a",
+      "name": "Northern lights door",
+      "price": 999,
+      "currency": "usd",
+      "price_text": "$9.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 12,
+      "guest": true,
+      "providers": [
+        "subotiz",
+        "paypal"
+      ]
+    },
+    {
+      "key": "wp2g",
+      "name": "Gold foil door",
+      "price": 499,
+      "currency": "usd",
+      "price_text": "$4.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 5,
+      "guest": true,
+      "providers": [
+        "subotiz",
+        "paypal"
+      ]
+    },
+    {
+      "key": "wp2f",
+      "name": "Frosted door",
+      "price": 999,
+      "currency": "usd",
+      "price_text": "$9.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 8,
+      "guest": true,
+      "providers": [
+        "subotiz",
+        "paypal"
+      ]
+    },
+    {
+      "key": "wp2a",
+      "name": "Northern lights door",
+      "price": 1999,
+      "currency": "usd",
+      "price_text": "$19.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 12,
+      "guest": true,
+      "providers": [
+        "subotiz",
+        "paypal"
+      ]
+    },
+    {
+      "key": "dlx15",
+      "name": "Deluxe door",
+      "price": 1499,
+      "currency": "usd",
+      "price_text": "$14.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 12,
+      "guest": true,
+      "providers": [
+        "paypal"
+      ]
+    },
+    {
+      "key": "dlx13",
+      "name": "Deluxe door",
+      "price": 1299,
+      "currency": "usd",
+      "price_text": "$12.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 12,
+      "guest": true,
+      "providers": [
+        "paypal"
+      ]
+    },
+    {
+      "key": "dlx10",
+      "name": "Deluxe door",
+      "price": 999,
+      "currency": "usd",
+      "price_text": "$9.99",
+      "original_price": 0,
+      "original_price_text": "",
+      "discount": 0,
+      "credits": 12,
+      "guest": true,
+      "providers": [
+        "paypal"
+      ]
+    }
+  ],
+  "plans": []
+}

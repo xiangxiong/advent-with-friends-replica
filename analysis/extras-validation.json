@@ -1,0 +1,57 @@
+{
+  "base": "http://127.0.0.1:5178",
+  "tested_at": "2026-12-04T14:46:00.655Z",
+  "passed": true,
+  "count": 12,
+  "scope": "Local replica only; independent anonymous test sessions; no source-site writes, external messages, payment, or AI calls.",
+  "checks": [
+    {
+      "name": "New replica comment threads start empty",
+      "passed": true
+    },
+    {
+      "name": "Comments persist independently of the source site",
+      "passed": true
+    },
+    {
+      "name": "Replies retain their parent and render in the thread",
+      "passed": true
+    },
+    {
+      "name": "Repeated likes are idempotent and can be removed",
+      "passed": true
+    },
+    {
+      "name": "Duplicate comments are rejected",
+      "passed": true
+    },
+    {
+      "name": "Oversized and cross-origin comments are rejected",
+      "passed": true
+    },
+    {
+      "name": "Support requests persist only in their own session",
+      "passed": true
+    },
+    {
+      "name": "Support replies append without creating a new ticket",
+      "passed": true
+    },
+    {
+      "name": "Product catalog is available for the original price UI",
+      "passed": true
+    },
+    {
+      "name": "Checkout is explicit and creates neither order nor redirect",
+      "passed": true
+    },
+    {
+      "name": "AI generation fails explicitly without fake jobs or charges",
+      "passed": true
+    },
+    {
+      "name": "Anonymous state and email boundary are honest",
+      "passed": true
+    }
+  ]
+}

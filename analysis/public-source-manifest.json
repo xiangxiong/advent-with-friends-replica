@@ -1,0 +1,217 @@
+[
+  {
+    "file": "long-distance-advent-calendar",
+    "bytes": 22208,
+    "sha256": "16d26bd2bc2500fb3075dfff5383490b97f86eb90a80e98f0cce254fcda35e25"
+  },
+  {
+    "file": "digital-advent-calendar",
+    "bytes": 12724,
+    "sha256": "66a4339dff6315a98d90daa8f7d45b378b879a239ba9c93f8081b0d517297a00"
+  },
+  {
+    "file": "contact",
+    "bytes": 10346,
+    "sha256": "d9b562fc071c4737eed8141893beec27a3a1a9ac50531a1269e00bfad679e22a"
+  },
+  {
+    "file": "advent-calendar-for-friends",
+    "bytes": 23453,
+    "sha256": "d45e0fef2604dd1411f92fee16780543a8eeff1212284dd441841d221e4859c7"
+  },
+  {
+    "file": "index.html",
+    "bytes": 50873,
+    "sha256": "05cc7280af1e92fca54609e3ef76d118eaa98f51a767b04c3a4ed918eefd978f"
+  },
+  {
+    "file": "response-__n_key.json",
+    "bytes": 97,
+    "sha256": "9ee47535634503dbe52dc4748e522054ad2735dc5aa95ce191b3acb336ff7e4a"
+  },
+  {
+    "file": "calendar",
+    "bytes": 32138,
+    "sha256": "3da94b895edf9d6a06cd5e3bea6e8bab0ab0bcf9a077a8a490f08358ea3f5ffa"
+  },
+  {
+    "file": "advent-calendar-ideas-for-friends",
+    "bytes": 22722,
+    "sha256": "5a3c46ea5ec3c2004c552444ee07f682060ca7bf4a10a29c40595115329d9ca5"
+  },
+  {
+    "file": "group-advent-calendar",
+    "bytes": 21950,
+    "sha256": "5bb54a2b09e636e604537cc15604201082190e15f02b016a108d65e81634ad97"
+  },
+  {
+    "file": "changelog",
+    "bytes": 21337,
+    "sha256": "0bec4065f8d9c786a12796043961a456f2a35450ecbd53e554555ead4e681bd7"
+  },
+  {
+    "file": "cookie-policy",
+    "bytes": 10432,
+    "sha256": "8215ff215c6277b12b38312dcb1c50a845650b5de650ecfc41447102e006363a"
+  },
+  {
+    "file": "privacy-policy",
+    "bytes": 12950,
+    "sha256": "58c59ef4a95e052a29762c46c8bd7993fdaeb8c5b585b5fa1bf77649bcd1e6b6"
+  },
+  {
+    "file": "fonts-latin.css",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "response-__p_me.json",
+    "bytes": 55,
+    "sha256": "2977e53de88fde43d88a5961d661ad1fdabd1dd3c0e1fe2bb1f8fb6511ebd2a5"
+  },
+  {
+    "file": "refund-policy",
+    "bytes": 11093,
+    "sha256": "848f0936c2e735a7a2a761329694d0cb875d746c86dd0cd9cde3a6a3e8989056"
+  },
+  {
+    "file": "terms",
+    "bytes": 14167,
+    "sha256": "53511001b065e1436f412360732565bcb359f23efaf7c2160518c785dda6853b"
+  },
+  {
+    "file": "code",
+    "bytes": 9373,
+    "sha256": "adc542d373529b6f17f7ac6fd530f8411fa194f291f3c3e72c04e4a3d6f26621"
+  },
+  {
+    "file": "response-__e.json",
+    "bytes": 18509,
+    "sha256": "e4e02e802c8e88c391e2dfc40e64417fcd37caaa18c33766fbb19694a78ec8e3"
+  },
+  {
+    "file": "about",
+    "bytes": 11734,
+    "sha256": "7d22906a908e999f718f6d9b6dc125258eb34a73c812def42e8ed5530523bd65"
+  },
+  {
+    "file": "asset-manifest.json",
+    "bytes": 5483,
+    "sha256": "f0b45fed296d721afbbf918b7c757e418a69a320c86faf06d6056452792914bc"
+  },
+  {
+    "file": "_s_94b2eaba1257.js",
+    "bytes": 249812,
+    "sha256": "3e13259b96a41939c8a2901380e62d857cc906b635c97a310bc3a2310e0a40ab"
+  },
+  {
+    "file": "findings.json",
+    "bytes": 4485,
+    "sha256": "ab0c0ee4876844884ecc27442ee6325df054df83775beab10825df8be2734101"
+  },
+  {
+    "file": "how-to-make-an-advent-calendar-online",
+    "bytes": 22156,
+    "sha256": "dbdeec506381ec2e00ff275b00f6ec10f534138ecf0cb995fac1a477d881ffd3"
+  },
+  {
+    "file": "advent-calendar-for-kids",
+    "bytes": 21609,
+    "sha256": "a4df558ab264d07539eb856b13981b52f11e17b3cd023aec9c37b66a66e786db"
+  },
+  {
+    "file": "advent-calendar-for-boyfriend",
+    "bytes": 23362,
+    "sha256": "f146c7e087c5384a5562db1f4b02315a61fcd9e43d4953a701db7580d93dd399"
+  },
+  {
+    "file": "google-fonts-full.css",
+    "bytes": 947,
+    "sha256": "7b9c36913f47a3300e3d65e7f5073f8db5a270a1b8c6f2fbcb901f246a86cabc"
+  },
+  {
+    "file": "response-__auth_me.json",
+    "bytes": 115,
+    "sha256": "9197d7f2bc8d92afada1f28fc8f4a54a527fb7e18826bf3bd9708b37df517079"
+  },
+  {
+    "file": "_s_rt.js",
+    "bytes": 56764,
+    "sha256": "00309fd4cbdf822f3973701c2bfdf3145991d94470b14022fc3ab46137d55a0a"
+  },
+  {
+    "file": "advent-calendar-for-best-friend",
+    "bytes": 22362,
+    "sha256": "f568914fa9a26b292172bb83dd8969400ab853c613679b6c1832d331e85f54ee"
+  },
+  {
+    "file": "sitemap.xml",
+    "bytes": 2598,
+    "sha256": "fc01ed655fd5e89eeb2bcf8741b9cce024d511594e99d64d204462075d4caa2a"
+  },
+  {
+    "file": "advent-calendar-for-mom",
+    "bytes": 22032,
+    "sha256": "41f1bb26c7ca2293e67123bad5fd5da44af2eefa93c6ea9a8df820df9d8bbd84"
+  },
+  {
+    "file": "advent-calendar-for-coworkers",
+    "bytes": 21761,
+    "sha256": "34b0302e969135c8ab1f854658b908b481276ec077381a721cd9570f5b6da493"
+  },
+  {
+    "file": "robots.txt",
+    "bytes": 170,
+    "sha256": "37cc395102c7c77a0acaebe95df423d63b8514a6de7dfb78c1d0530f3b1b3cb3"
+  },
+  {
+    "file": "advent-calendar-note-ideas",
+    "bytes": 16811,
+    "sha256": "cc109ec7b464c5803d70e97703decbead4ff4c6d465262d628836d88f4ded602"
+  },
+  {
+    "file": "font-manifest.json",
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "file": "response-__pay_products.json",
+    "bytes": 3154,
+    "sha256": "149b5673186bb8d9bcd889b3e338b96727d8286ddd97a5046ff9248dcab82607"
+  },
+  {
+    "file": "games",
+    "bytes": 19848,
+    "sha256": "8d39ab7240d52e3bd2012aa5b580fcec99b5cd7250a0e20ad6b818c129401eb5"
+  },
+  {
+    "file": "_p_sdk.js",
+    "bytes": 9581,
+    "sha256": "a948f4e53b1d18fdc43ecd28e32c682f903c113e69078b0eafea712b1746b742"
+  },
+  {
+    "file": "pricing",
+    "bytes": 11388,
+    "sha256": "c5090569bbc2f240e752e12af337886d21635db096720d41789f055f4ccd72bd"
+  },
+  {
+    "file": "online-advent-calendar",
+    "bytes": 22608,
+    "sha256": "a5efd539ffd8fe195ce163616f41847e7a720b71f7a98058f36baa9e7d477233"
+  },
+  {
+    "file": "help",
+    "bytes": 14431,
+    "sha256": "c1dd942458af2cf6985af686d05be073f6cfe62f4ce13c83853ef6c3fb0424d4"
+  },
+  {
+    "file": "advent-calendar-for-girlfriend",
+    "bytes": 22564,
+    "sha256": "274d6eb149bbb576bfa29243c7a15c94caab3c05243a058563e5e220545595fc"
+  },
+  {
+    "file": "_s_b95059fc8ed5.css",
+    "bytes": 111378,
+    "sha256": "8333df3d4c82c13d8b3b8aeb5bca0a82d5f7e358805cde366c9f57189e334179"
+  }
+]

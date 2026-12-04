@@ -1,0 +1,423 @@
+{
+  "base_url": "http://127.0.0.1:5178",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 49295,
+      "title": "Advent With Friends | Official Free Friends Advent Calendar"
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 10518,
+      "title": "About Advent With Friends | The Original, Since Nov 29, 2026"
+    },
+    {
+      "path": "/advent-calendar-for-best-friend",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 21028,
+      "title": "Advent Calendar for Best Friend | Advent With Friends"
+    },
+    {
+      "path": "/advent-calendar-for-boyfriend",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 22028,
+      "title": "Advent Calendar for Boyfriend | Advent With Friends"
+    },
+    {
+      "path": "/advent-calendar-for-coworkers",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 20427,
+      "title": "Advent Calendar for Coworkers | Advent With Friends"
+    },
+    {
+      "path": "/advent-calendar-for-friends",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 22119,
+      "title": "Advent Calendar for Friends | Advent With Friends"
+    },
+    {
+      "path": "/advent-calendar-for-girlfriend",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 21230,
+      "title": "Advent Calendar for Girlfriend | Advent With Friends"
+    },
+    {
+      "path": "/advent-calendar-for-kids",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 20275,
+      "title": "Advent Calendar for Kids | Advent With Friends"
+    },
+    {
+      "path": "/advent-calendar-for-mom",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 20698,
+      "title": "Advent Calendar for Mom | Advent With Friends"
+    },
+    {
+      "path": "/advent-calendar-ideas-for-friends",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 21388,
+      "title": "Advent Calendar Ideas for Friends | Advent With Friends"
+    },
+    {
+      "path": "/advent-calendar-note-ideas",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 15622,
+      "title": "100 Advent Calendar Note Ideas for Friends | Advent With Friends"
+    },
+    {
+      "path": "/changelog",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 20148,
+      "title": "Changelog: Advent With Friends since Nov 29, 2026"
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 9103,
+      "title": "Contact | Advent With Friends"
+    },
+    {
+      "path": "/cookie-policy",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 9216,
+      "title": "Cookie Policy | Advent With Friends"
+    },
+    {
+      "path": "/digital-advent-calendar",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 11535,
+      "title": "Free Digital Advent Calendar for Friends | Advent With Friends"
+    },
+    {
+      "path": "/games",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 18659,
+      "title": "Free Christmas Mini Games: Gift Catch, Memory Match &amp; More | Advent With Friends"
+    },
+    {
+      "path": "/group-advent-calendar",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 20616,
+      "title": "Group Advent Calendar | Advent With Friends"
+    },
+    {
+      "path": "/help",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 13242,
+      "title": "Help: lost calendar, owner password, doors | Advent With Friends"
+    },
+    {
+      "path": "/how-to-make-an-advent-calendar-online",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 20822,
+      "title": "How to Make an Advent Calendar Online | Advent With Friends"
+    },
+    {
+      "path": "/long-distance-advent-calendar",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 20874,
+      "title": "Long Distance Advent Calendar | Advent With Friends"
+    },
+    {
+      "path": "/online-advent-calendar",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 21274,
+      "title": "Free Online Advent Calendar | Advent With Friends"
+    },
+    {
+      "path": "/pricing",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 10199,
+      "title": "Pricing | Advent With Friends"
+    },
+    {
+      "path": "/privacy-policy",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 11680,
+      "title": "Privacy Policy | Advent With Friends"
+    },
+    {
+      "path": "/refund-policy",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 9850,
+      "title": "Refund Policy | Advent With Friends"
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 12897,
+      "title": "Terms of Service | Advent With Friends"
+    },
+    {
+      "path": "/calendar",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 30777,
+      "title": "Fill a Door on My Advent Calendar"
+    },
+    {
+      "path": "/code",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 8184,
+      "title": "Open an Advent Calendar With a Code | Advent With Friends"
+    }
+  ],
+  "assets": [
+    {
+      "path": "/favicon.svg",
+      "status": 200,
+      "content_type": "image/svg+xml",
+      "bytes": 712
+    },
+    {
+      "path": "/_a/song-sample.5c998b817d.mp3",
+      "status": 200,
+      "content_type": "audio/mpeg",
+      "bytes": 182220
+    },
+    {
+      "path": "/_a/icon.14943f827e.svg",
+      "status": 200,
+      "content_type": "image/svg+xml",
+      "bytes": 5538
+    },
+    {
+      "path": "/_a/friends-advent-calendar-cover.c769104733.svg",
+      "status": 200,
+      "content_type": "image/svg+xml",
+      "bytes": 38914
+    },
+    {
+      "path": "/_s/qrcode.min.js",
+      "status": 200,
+      "content_type": "text/javascript",
+      "bytes": 20387
+    },
+    {
+      "path": "/_s/rt.js",
+      "status": 200,
+      "content_type": "text/javascript",
+      "bytes": 52994
+    },
+    {
+      "path": "/_s/94b2eaba1257.js",
+      "status": 200,
+      "content_type": "text/javascript",
+      "bytes": 247223,
+      "public_name_privacy_message_served": true
+    },
+    {
+      "path": "/_s/b95059fc8ed5.css",
+      "status": 200,
+      "content_type": "text/css",
+      "bytes": 111292
+    },
+    {
+      "path": "/_p/sdk.js",
+      "status": 200,
+      "content_type": "text/javascript",
+      "bytes": 8473,
+      "timezone_header_served": true
+    },
+    {
+      "path": "/assets/gift-cocoa.0a0968ea20.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 191410
+    },
+    {
+      "path": "/assets/icon-96.54b834a159.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 8393
+    },
+    {
+      "path": "/assets/gift-reindeer.4b681b9374.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 237862
+    },
+    {
+      "path": "/assets/favicon.04911595f8.ico",
+      "status": 200,
+      "content_type": "image/x-icon",
+      "bytes": 5671
+    },
+    {
+      "path": "/assets/how-step-1.24f0f92d3a.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 73520
+    },
+    {
+      "path": "/assets/room-bg-p.b13d6f53b5.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 172076
+    },
+    {
+      "path": "/assets/icon-192.d7ac836a31.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 23080
+    },
+    {
+      "path": "/assets/gift-crown.2ccbf35b6e.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 193466
+    },
+    {
+      "path": "/assets/room-bg-l.fad70ead25.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 303956
+    },
+    {
+      "path": "/assets/6NUu8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7iQcIfJD58njU0oc7qv8oRcTn.woff2",
+      "status": 200,
+      "content_type": "font/woff2",
+      "bytes": 35560
+    },
+    {
+      "path": "/assets/how-step-3.8bcbc19051.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 65618
+    },
+    {
+      "path": "/assets/gift-aurora.1672acc3f2.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 181872
+    },
+    {
+      "path": "/assets/song-sample.5c998b817d.mp3",
+      "status": 200,
+      "content_type": "audio/mpeg",
+      "bytes": 182220
+    },
+    {
+      "path": "/assets/cue-icon.223b61e3b0.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 2848
+    },
+    {
+      "path": "/assets/icon.14943f827e.svg",
+      "status": 200,
+      "content_type": "image/svg+xml",
+      "bytes": 5538
+    },
+    {
+      "path": "/assets/how-step-2.e7b1dcd98d.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 82880
+    },
+    {
+      "path": "/assets/WnznHAc5bAfYB2QRah7pcpNvOx-pjcB9eIWpYT5Kmgq3sw.woff2",
+      "status": 200,
+      "content_type": "font/woff2",
+      "bytes": 50964
+    },
+    {
+      "path": "/assets/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+      "status": 200,
+      "content_type": "font/woff2",
+      "bytes": 48432
+    },
+    {
+      "path": "/assets/icon-512.920dfdf8df.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 74157
+    },
+    {
+      "path": "/assets/share.d14331d0b2.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 339752
+    },
+    {
+      "path": "/assets/icon-180.b4c9decc33.png",
+      "status": 200,
+      "content_type": "image/png",
+      "bytes": 20980
+    },
+    {
+      "path": "/assets/gift-globe.cdd271fab4.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 162334
+    },
+    {
+      "path": "/assets/how-step-4.6b6fc942e1.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 70446
+    },
+    {
+      "path": "/assets/ad-digital-calendar.43f8b4ee72.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 50416
+    },
+    {
+      "path": "/assets/fonts.css",
+      "status": 200,
+      "content_type": "text/css",
+      "bytes": 1557
+    },
+    {
+      "path": "/assets/gift-gingerhouse.7c0be46cc1.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 193458
+    },
+    {
+      "path": "/assets/gift-wreath.ddb8d8abb6.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "bytes": 196252
+    },
+    {
+      "path": "/assets/friends-advent-calendar-cover.c769104733.svg",
+      "status": 200,
+      "content_type": "image/svg+xml",
+      "bytes": 38914
+    }
+  ],
+  "route_count": 27,
+  "asset_count": 37,
+  "failures": []
+}

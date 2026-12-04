@@ -1,0 +1,625 @@
+{
+  "observed_source": [
+    "/_p/sdk.js",
+    "/_s/rt.js",
+    "/_s/94b2eaba1257.js"
+  ],
+  "same_origin_only": true,
+  "sdk": {
+    "GET /_p/me": {
+      "response": {
+        "name": "",
+        "default_name": "Player",
+        "member": false
+      }
+    },
+    "POST /_p/me": {
+      "body": {
+        "name": "string",
+        "k": "idempotency key"
+      }
+    },
+    "POST /_p/:group/rec": {
+      "body": {
+        "data": "record fields",
+        "secret": "optional private fields",
+        "owner_key": "optional true",
+        "k": "idempotency key"
+      },
+      "response": {
+        "id": "10-character base36",
+        "data": "fields",
+        "mine": true,
+        "created_at": "milliseconds",
+        "owner_key": "if requested"
+      }
+    },
+    "GET /_p/:group/rec/:id": {
+      "response": {
+        "id": "id",
+        "data": "filtered fields",
+        "mine": "boolean",
+        "created_at": "milliseconds"
+      }
+    },
+    "GET /_p/:group/rec?mine=1": {
+      "response": {
+        "items": "array of owned records"
+      }
+    },
+    "POST /_p/:group/rec/:id/owner_key": {
+      "body": {
+        "reset": "optional true"
+      },
+      "response": {
+        "owner_key": "private owner token"
+      }
+    },
+    "POST /_p/:group/rec/:id/claim": {
+      "body": "{key} or {field,value}",
+      "response": "owned record"
+    },
+    "POST /_p/:group/rec/:id/update": {
+      "body": {
+        "data": "partial fields",
+        "secret": "optional private fields"
+      },
+      "response": "record"
+    },
+    "POST /_p/:group/rec/:id/delete": {
+      "body": {}
+    },
+    "POST /_p/:group/rec/:id/remove": {
+      "body": {
+        "entry": "scoreboard entry id"
+      }
+    },
+    "POST /_p/:group/score": {
+      "body": {
+        "scope": "scope key",
+        "score": "base36 record id parsed as number",
+        "k": "idempotency key"
+      }
+    },
+    "POST /_p/:group/unscore": {
+      "body": {
+        "scope": "scope key"
+      }
+    },
+    "GET /_p/:group/board?scope=&limit=&me=": {
+      "response": {
+        "entries": "{score,name,me,entry}[]",
+        "players": "count",
+        "me": "current visitor entry or null"
+      }
+    },
+    "GET /_p/:group/boards?scopes=&limit=&me=": {
+      "response": {
+        "boards": "ordered array of board responses"
+      }
+    },
+    "POST /_p/:group/tally": {
+      "body": {
+        "scope": "scope",
+        "field": "experiment/event",
+        "choice": "value",
+        "k": "idempotency key"
+      }
+    },
+    "GET /_p/:group/tally?scope=": {
+      "response": "tallies"
+    },
+    "GET/POST /_p/:group/save": {
+      "body": {
+        "value": "browser game state",
+        "k": "idempotency key"
+      },
+      "response": {
+        "value": "saved state"
+      }
+    }
+  },
+  "runtime_endpoint_candidates": [
+    "/_ai/job/",
+    "/_ai/jobs",
+    "/_ai/pair",
+    "/_ai/pair/",
+    "/_ai/run",
+    "/_ai/skip",
+    "/_ai/upload",
+    "/_ai/variants?tool=",
+    "/_auth/checkin",
+    "/_auth/credits",
+    "/_auth/credits/spend",
+    "/_auth/credits/unlocked",
+    "/_auth/google/start?next=",
+    "/_auth/guest/restore",
+    "/_auth/logout",
+    "/_auth/me?next=",
+    "/_auth/orders",
+    "/_e/comment",
+    "/_e/like",
+    "/_e?p=",
+    "/_n/email",
+    "/_n/key",
+    "/_n/push",
+    "/_n/push/off",
+    "/_n/push/state",
+    "/_pay/checkout",
+    "/_pay/order/",
+    "/_pay/portal",
+    "/_pay/products",
+    "/_pay/subotiz/return?order=",
+    "/_pay/subscription",
+    "/_s/site.js",
+    "/_sw.js",
+    "/_t",
+    "/_x/err",
+    "/manifest.webmanifest"
+  ],
+  "runtime": {
+    "GET /_auth/me?next=": {
+      "response": {
+        "logged_in": false,
+        "login_url": "/_auth/google/start?next=/",
+        "paused": {
+          "ai": false,
+          "pay": false
+        },
+        "checkin_on": false,
+        "credits": "number or {gift,paid,sub,total}",
+        "credits_detail": "optional per-wallet details"
+      }
+    },
+    "POST /_auth/credits/spend": {
+      "body": {
+        "key": "idempotent purchase key",
+        "amount": "number",
+        "note": "optional description"
+      },
+      "response": {
+        "key": "key",
+        "amount": "amount",
+        "already": false,
+        "at": "timestamp",
+        "credits": "remaining total"
+      },
+      "errors": [
+        "not_enough_credits",
+        "spend_pending"
+      ]
+    },
+    "GET /_auth/credits/unlocked?keys=": {
+      "response": {
+        "unlocked": "key-to-unlock map"
+      }
+    },
+    "GET /_auth/credits": {
+      "response": {
+        "history": "wallet transactions array"
+      }
+    },
+    "GET /_auth/orders": {
+      "response": {
+        "orders": []
+      }
+    },
+    "POST /_auth/guest/restore": {
+      "body": {
+        "email": "email"
+      },
+      "response": {
+        "ok": true
+      },
+      "requires": "independent email delivery"
+    },
+    "POST /_pay/checkout": {
+      "body": {
+        "product": "product key",
+        "provider": "subotiz or paypal",
+        "next": "same-site pathname and query",
+        "embed": "optional boolean"
+      },
+      "response": {
+        "url": "checkout redirect",
+        "order": "order id",
+        "provider": "provider"
+      },
+      "independent_preview": "Return an explicit not-configured error; no merchant redirect or charge"
+    },
+    "GET /_pay/order/:id": {
+      "response": {
+        "status": "pending/paid/canceled",
+        "next": "same-site continuation"
+      }
+    },
+    "POST /_ai/run": {
+      "body": {
+        "tool": "song",
+        "input": {
+          "name": "recipient, 20 chars",
+          "msg": "note, 200 chars",
+          "mood": "mood choice"
+        },
+        "variant": "optional",
+        "k": "idempotency key"
+      },
+      "response": {
+        "job": {
+          "id": "job id"
+        },
+        "credits": "wallet total"
+      },
+      "independent_preview": "Return an explicit generation-not-configured error"
+    },
+    "GET /_ai/job/:id": {
+      "response": {
+        "job": {
+          "id": "job id",
+          "status": "queued/running/succeeded/failed/canceled",
+          "outputs": [
+            {
+              "url": "independent audio URL",
+              "type": "audio"
+            }
+          ],
+          "message": "optional failure reason",
+          "error_code": "optional failure code"
+        }
+      }
+    },
+    "GET /_ai/jobs?tool=&limit=&before=": {
+      "response": {
+        "jobs": "array of jobs"
+      }
+    },
+    "GET /_e?p=": {
+      "response": {
+        "likes": 0,
+        "comments": 0,
+        "mode": "open",
+        "list": []
+      }
+    },
+    "POST /_e/comment": {
+      "body": {
+        "p": "pathname",
+        "name": "optional name",
+        "text": "comment",
+        "website": "honeypot",
+        "t": "time on page",
+        "parent": "optional comment id"
+      },
+      "response": {
+        "ok": true,
+        "status": "live",
+        "comment": {
+          "id": "id",
+          "name": "name",
+          "text": "comment",
+          "at": "milliseconds",
+          "owner": false,
+          "replies": []
+        }
+      }
+    },
+    "GET /_t": {
+      "response": {
+        "tickets": [
+          {
+            "id": "ticket id",
+            "subject": "subject",
+            "status": "open/answered/closed",
+            "unread": false,
+            "messages": [
+              {
+                "from": "me or site",
+                "text": "body",
+                "at": "milliseconds"
+              }
+            ]
+          }
+        ],
+        "unread": 0
+      }
+    },
+    "GET /_t?seen=1": {
+      "effect": "mark only current browser's ticket replies seen",
+      "response": "same as GET /_t"
+    },
+    "POST /_t": {
+      "body": {
+        "text": "2-4000 characters",
+        "subject": "optional",
+        "email": "optional",
+        "name": "optional",
+        "thread": "optional current browser's ticket id",
+        "p": "pathname",
+        "website": "honeypot",
+        "t": "time on page"
+      },
+      "response": {
+        "ok": true,
+        "ticket": "created or updated ticket"
+      }
+    }
+  },
+  "observed_read_only_responses": {
+    "auth_me": {
+      "logged_in": false,
+      "login_url": "/_auth/google/start?next=%2F",
+      "paused": {
+        "ai": false,
+        "pay": false
+      },
+      "checkin_on": false
+    },
+    "products": {
+      "paused": false,
+      "providers": [
+        "subotiz",
+        "paypal"
+      ],
+      "sub_providers": [
+        "subotiz",
+        "paypal"
+      ],
+      "products": [
+        {
+          "key": "sf20",
+          "name": "20 Snowflakes",
+          "price": 499,
+          "currency": "usd",
+          "price_text": "$4.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 20,
+          "guest": true,
+          "providers": [
+            "subotiz",
+            "paypal"
+          ]
+        },
+        {
+          "key": "sf45",
+          "name": "45 Snowflakes",
+          "price": 999,
+          "currency": "usd",
+          "price_text": "$9.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 45,
+          "guest": true,
+          "providers": [
+            "subotiz",
+            "paypal"
+          ]
+        },
+        {
+          "key": "sf100",
+          "name": "100 Snowflakes",
+          "price": 1999,
+          "currency": "usd",
+          "price_text": "$19.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 100,
+          "guest": true,
+          "providers": [
+            "subotiz",
+            "paypal"
+          ]
+        },
+        {
+          "key": "g799",
+          "name": "Golden calendar",
+          "price": 799,
+          "currency": "usd",
+          "price_text": "$7.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 20,
+          "guest": true,
+          "providers": [
+            "subotiz",
+            "paypal"
+          ]
+        },
+        {
+          "key": "sm999",
+          "name": "Song gift",
+          "price": 999,
+          "currency": "usd",
+          "price_text": "$9.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 60,
+          "guest": true,
+          "providers": [
+            "subotiz",
+            "paypal"
+          ]
+        },
+        {
+          "key": "sm699",
+          "name": "Song gift",
+          "price": 699,
+          "currency": "usd",
+          "price_text": "$6.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 60,
+          "guest": true,
+          "providers": [
+            "subotiz",
+            "paypal"
+          ]
+        },
+        {
+          "key": "wp1g",
+          "name": "Gold foil door",
+          "price": 299,
+          "currency": "usd",
+          "price_text": "$2.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 5,
+          "guest": true,
+          "providers": [
+            "subotiz",
+            "paypal"
+          ]
+        },
+        {
+          "key": "wp1f",
+          "name": "Frosted door",
+          "price": 499,
+          "currency": "usd",
+          "price_text": "$4.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 8,
+          "guest": true,
+          "providers": [
+            "subotiz",
+            "paypal"
+          ]
+        },
+        {
+          "key": "wp1a",
+          "name": "Northern lights door",
+          "price": 999,
+          "currency": "usd",
+          "price_text": "$9.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 12,
+          "guest": true,
+          "providers": [
+            "subotiz",
+            "paypal"
+          ]
+        },
+        {
+          "key": "wp2g",
+          "name": "Gold foil door",
+          "price": 499,
+          "currency": "usd",
+          "price_text": "$4.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 5,
+          "guest": true,
+          "providers": [
+            "subotiz",
+            "paypal"
+          ]
+        },
+        {
+          "key": "wp2f",
+          "name": "Frosted door",
+          "price": 999,
+          "currency": "usd",
+          "price_text": "$9.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 8,
+          "guest": true,
+          "providers": [
+            "subotiz",
+            "paypal"
+          ]
+        },
+        {
+          "key": "wp2a",
+          "name": "Northern lights door",
+          "price": 1999,
+          "currency": "usd",
+          "price_text": "$19.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 12,
+          "guest": true,
+          "providers": [
+            "subotiz",
+            "paypal"
+          ]
+        },
+        {
+          "key": "dlx15",
+          "name": "Deluxe door",
+          "price": 1499,
+          "currency": "usd",
+          "price_text": "$14.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 12,
+          "guest": true,
+          "providers": [
+            "paypal"
+          ]
+        },
+        {
+          "key": "dlx13",
+          "name": "Deluxe door",
+          "price": 1299,
+          "currency": "usd",
+          "price_text": "$12.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 12,
+          "guest": true,
+          "providers": [
+            "paypal"
+          ]
+        },
+        {
+          "key": "dlx10",
+          "name": "Deluxe door",
+          "price": 999,
+          "currency": "usd",
+          "price_text": "$9.99",
+          "original_price": 0,
+          "original_price_text": "",
+          "discount": 0,
+          "credits": 12,
+          "guest": true,
+          "providers": [
+            "paypal"
+          ]
+        }
+      ],
+      "plans": []
+    },
+    "player_me": {
+      "name": "",
+      "default_name": "Player xxxx",
+      "member": false
+    }
+  },
+  "independent_services_required": [
+    "payment processor credentials and webhook handling",
+    "AI song generation provider",
+    "email delivery for restore links"
+  ],
+  "privacy": "No public visitor comments, notes, calendars, or ticket data were imported. The independent backend must enforce owner/day visibility. Locked-note caches are refreshed instead of retained for six hours.",
+  "sdk_request_headers": {
+    "x-aw-timezone": "Intl.DateTimeFormat().resolvedOptions().timeZone",
+    "x-gf-v": "optional visitor token preserved by existing SDK"
+  },
+  "owner_recovery_security": "A public calendar-name match does not authorize the owner. Only validated owner password/private owner link/security answers can authorize the server session."
+}

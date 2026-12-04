@@ -1,0 +1,23 @@
+{
+  "evidence_id": "ev_70e381456a67a728415ea5e9f5cf0dad66a77830f66d039c083eb1bbcbf8be42",
+  "before": {
+    "width": 1440,
+    "height": 913
+  },
+  "after": {
+    "width": 1440,
+    "height": 913
+  },
+  "channel_threshold": 24,
+  "limitations": [
+    "Pixel comparison does not perform OCR, semantic layout analysis, or perceptual color correction.",
+    "Only non-interlaced 8-bit RGB and RGBA PNG screenshots are accepted.",
+    "PNG tRNS transparency is accepted only as a six-byte RGB color key; tRNS on RGBA or with another length is rejected."
+  ],
+  "status": "different",
+  "compared_pixels": 1314720,
+  "changed_pixels": 10322,
+  "changed_ratio": 0.007851101375197761,
+  "maximum_channel_delta": 198,
+  "mean_absolute_channel_delta": 0.2933495345016429
+}

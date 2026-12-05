@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /calendar
+Disallow: /code
+Disallow: /_p/
+Allow: /_p/sdk.js
+Disallow: /_auth/
+Disallow: /_pay/
+Disallow: /_ai/
+Disallow: /_e
+Disallow: /_t
+
+Sitemap: https://adventwithfriends.team/sitemap.xml

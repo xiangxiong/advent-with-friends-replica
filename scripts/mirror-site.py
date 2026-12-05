@@ -142,6 +142,7 @@ def main():
         text = re.sub(r'<link\b[^>]*href=["\']https://fonts\.(?:googleapis|gstatic)\.com[^"\']*["\'][^>]*>', "", text, flags=re.I)
         text = re.sub(r'<ins\b[^>]*class=["\'][^"\']*adsbygoogle[^"\']*["\'][^>]*>.*?</ins>', "", text, flags=re.S | re.I)
         text = localize(text)
+        text = re.sub(r'<a\b[^>]*href=["\']https://x\.com/gefei55/?["\'][^>]*>\s*Follow the maker on X\s*</a>', "", text, flags=re.I)
         text = text.replace('href="mailto:contact@adventwithfriends.com"', 'href="/help#ask"')
         text = text.replace("</head>", '<link rel="stylesheet" href="/assets/fonts.css">\n</head>')
         # Source HTML only contains the empty comments container. Runtime fetches

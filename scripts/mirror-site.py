@@ -62,6 +62,75 @@ def no_turnstile(text):
     return text[:start] + "window.__gfHuman=function(){return Promise.resolve('')};\n" + text[end + 4:]
 
 
+def remove_song_offer(text):
+    text = text.replace(
+        "wrapped doors, golden calendars and song gifts;",
+        "wrapped doors and golden calendars;",
+    )
+    text = text.replace(", Song gift $6.99.", ".")
+    for pattern in [
+        r'<li>[^<]*<strong>Song gift:</strong>[^<]*</li>\n?',
+        r'<tr>\s*<td>Song gift[^<]*</td>(?:(?!</tr>).)*</tr>\n?',
+        r'<h2>Song gift</h2>\s*<ul>.*?</ul>\n?',
+        r'<li><strong>Song gift</strong>[^<]*</li>\n?',
+    ]:
+        text = re.sub(pattern, "", text, flags=re.S)
+    return text
+
+
+def disable_song_gifts(script):
+    start = script.index("function songPlayers(")
+    end = script.index("if(setTimeout(songResume,3300),", start)
+    stubs = (
+        'function songPlayers(x,mine){return "";}'
+        'function songSamp(b){}'
+        'function songCard(){return "";}'
+        'function songRefresh(){var node=document.getElementById("songc");if(node)node.remove();}'
+        'function songClick(b){}'
+        'function songBuy(){}'
+        'function songFinish(q,outs,t0){return Promise.resolve();}'
+        'function songFail(q,e,where){}'
+        'function songDo(){}'
+        'function songRecover(q){}'
+        'function songResume(){try{localStorage.removeItem("aw-songq");}catch(error){}}'
+        'function songShow(d){}'
+    )
+    script = script[:start] + stubs + script[end:]
+    for handler in [
+        'else if(b.dataset.ssamp)songSamp(b);',
+        'else if(b.dataset.song)songClick(b);',
+        'else if(b.dataset.smood)S.songMood=b.dataset.smood,songRefresh();',
+    ]:
+        assert script.count(handler) == 1
+        script = script.replace(handler, "")
+
+    # Older browsers may have queued a request before the offer was retired.
+    cleanup = r'''/* replica: song gifts are offline */
+(function(){
+  try{
+    localStorage.removeItem("aw-songq");
+    var last=localStorage.getItem("aw-lastbuy");
+    if(last==='"song"'||last==='song')localStorage.removeItem("aw-lastbuy");
+  }catch(error){}
+  try{
+    var queued=JSON.parse(localStorage.getItem("gfs_outbox")||"[]");
+    if(Array.isArray(queued)){
+      var kept=queued.filter(function(entry){
+        var path=String(entry&&entry.p||"");
+        var scope=String(entry&&entry.b&&entry.b.scope||"");
+        return !(/^\/_p\/song(?:\/|$)/.test(path)||(path==="/_p/cal/score"&&/-s[0-9]+$/.test(scope)));
+      });
+      if(kept.length!==queued.length){
+        if(kept.length)localStorage.setItem("gfs_outbox",JSON.stringify(kept));
+        else localStorage.removeItem("gfs_outbox");
+      }
+    }
+  }catch(error){}
+})();
+'''
+    return cleanup + script
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", default="/tmp/advent-public-research")
@@ -78,6 +147,8 @@ def main():
             if not item.get("ok"):
                 continue
             asset = pathlib.Path(item["path"])
+            if asset.name.startswith("song-sample."):
+                continue
             target = public / "assets" / asset.name
             shutil.copyfile(asset, target)
             local = "/assets/" + asset.name
@@ -108,7 +179,7 @@ def main():
     # Paint cached doors immediately, then revalidate on every calendar open.
     main_script = main_script.replace("bcFresh(id,si,45e3)", "bcFresh(id,si,0)")
     main_script = main_script.replace("Checkout could not open. Please try again.", "Payments are not configured for this private preview. No payment was taken.")
-    main_script = main_script.replace("The song could not be made. Your payment is safe, tap to try again.", "Song generation is not configured for this private preview. No song was generated or payment taken.")
+    main_script = disable_song_gifts(main_script)
     for name in ["cueCard", "ptCard", "f24Card", "m24Card0", "m24Card0x"]:
         main_script = stub_function(main_script, name)
     main_script = main_script.replace("<b>adventwithfriends.com</b>", "<b>'+esc(siteHost())+'</b>")
@@ -141,7 +212,7 @@ def main():
         text = re.sub(r'<meta\b[^>]*name=["\']gf-turnstile["\'][^>]*>', "", text, flags=re.I)
         text = re.sub(r'<link\b[^>]*href=["\']https://fonts\.(?:googleapis|gstatic)\.com[^"\']*["\'][^>]*>', "", text, flags=re.I)
         text = re.sub(r'<ins\b[^>]*class=["\'][^"\']*adsbygoogle[^"\']*["\'][^>]*>.*?</ins>', "", text, flags=re.S | re.I)
-        text = localize(text)
+        text = remove_song_offer(localize(text))
         text = text.replace(
             '<a href="https://noelstamp.com/" target="_blank" rel="noopener noreferrer" class="ext">Stamp Calendar',
             '<a href="https://newyear.games/?utm_source=adventwithfriends.com&amp;utm_medium=referral&amp;utm_campaign=nav&amp;ref=advent-nav" target="_blank" rel="noopener noreferrer" class="ext">NewYear.games',

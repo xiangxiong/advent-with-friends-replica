@@ -74,38 +74,6 @@
       ]
     },
     {
-      "key": "sm999",
-      "name": "Song gift",
-      "price": 999,
-      "currency": "usd",
-      "price_text": "$9.99",
-      "original_price": 0,
-      "original_price_text": "",
-      "discount": 0,
-      "credits": 60,
-      "guest": true,
-      "providers": [
-        "subotiz",
-        "paypal"
-      ]
-    },
-    {
-      "key": "sm699",
-      "name": "Song gift",
-      "price": 699,
-      "currency": "usd",
-      "price_text": "$6.99",
-      "original_price": 0,
-      "original_price_text": "",
-      "discount": 0,
-      "credits": 60,
-      "guest": true,
-      "providers": [
-        "subotiz",
-        "paypal"
-      ]
-    },
-    {
       "key": "wp1g",
       "name": "Gold foil door",
       "price": 299,

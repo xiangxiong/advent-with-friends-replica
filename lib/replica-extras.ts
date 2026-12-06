@@ -334,6 +334,7 @@ export async function handleReplicaExtras(
   const selected =
     /^\/_e(?:\/|$)/.test(path) ||
     path === "/_t" ||
+    /^\/_p\/song(?:\/|$)/.test(path) ||
     /^\/(?:_auth|_pay|_ai|_n|_x)(?:\/|$)/.test(path);
   if (!selected) return null;
   const origin = request.headers.get("origin");
@@ -341,6 +342,9 @@ export async function handleReplicaExtras(
     return failure("forbidden_origin", "This action must be made from this site.", 403);
   }
   try {
+    if (/^\/_p\/song(?:\/|$)/.test(path)) {
+      return failure("song_gifts_unavailable", "Song gifts are no longer available on this site.", 410);
+    }
     if (path === "/_e" || path.startsWith("/_e/")) {
       return await commentRoutes(request, env, url);
     }

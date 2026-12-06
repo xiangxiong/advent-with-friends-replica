@@ -109,12 +109,12 @@ try {
     const foreign = await stranger("/_t", { thread: ticketId, text: "This must be forbidden." });
     assert.equal(foreign.status, 404);
   });
-  await check("Product catalog is available for the original price UI", async () => {
+  await check("Product catalog retains Snowflakes and excludes retired song gifts", async () => {
     const r = await owner("/_pay/products");
     assert.equal(r.status, 200);
     assert.equal(r.data.configured, false);
     assert(r.data.products.some((p) => p.key === "sf20" && p.price === 499));
-    assert(r.data.products.some((p) => p.key === "sm999"));
+    assert(!r.data.products.some((p) => ["sm699", "sm999"].includes(p.key)));
   });
   await check("Checkout is explicit and creates neither order nor redirect", async () => {
     const r = await owner("/_pay/checkout", { product: "sf20", provider: "paypal" });
@@ -126,7 +126,10 @@ try {
     const orders = await owner("/_auth/orders");
     assert.deepEqual(orders.data.orders, []);
   });
-  await check("AI generation fails explicitly without fake jobs or charges", async () => {
+  await check("Retired songs cannot be created or generated", async () => {
+    const record = await owner("/_p/song/rec", { data: { name: "QA" } });
+    assert.equal(record.status, 410);
+    assert.equal(record.data.error, "song_gifts_unavailable");
     const r = await owner("/_ai/run", { tool: "song", input: { name: "QA", msg: "A local test." } });
     assert.equal(r.status, 503);
     assert.equal(r.data.error, "ai_not_configured");

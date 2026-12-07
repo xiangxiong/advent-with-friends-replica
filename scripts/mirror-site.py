@@ -153,8 +153,8 @@ def main():
             shutil.copyfile(asset, target)
             local = "/assets/" + asset.name
             mappings[item["url"]] = local
-            if item["url"].startswith("https://adventwithfriends.com/_a/"):
-                path = item["url"].removeprefix("https://adventwithfriends.com")
+            if item["url"].startswith("https://adventwithfriends.team/_a/"):
+                path = item["url"].removeprefix("https://adventwithfriends.team")
                 shutil.copyfile(asset, public / path.lstrip("/"))
             assets.append({"source": item["url"], "local": local, "bytes": asset.stat().st_size,
                            "sha256": hashlib.sha256(asset.read_bytes()).hexdigest()})
@@ -162,7 +162,7 @@ def main():
     def localize(text):
         for original, local in sorted(mappings.items(), key=lambda x: -len(x[0])):
             text = text.replace(original, local)
-        text = text.replace("https://adventwithfriends.com", "")
+        text = text.replace("https://adventwithfriends.team", "")
         return text
 
     fonts = (source / "fonts-local.css").read_text()
@@ -182,7 +182,7 @@ def main():
     main_script = disable_song_gifts(main_script)
     for name in ["cueCard", "ptCard", "f24Card", "m24Card0", "m24Card0x"]:
         main_script = stub_function(main_script, name)
-    main_script = main_script.replace("<b>adventwithfriends.com</b>", "<b>'+esc(siteHost())+'</b>")
+    main_script = main_script.replace("<b>adventwithfriends.team</b>", "<b>'+esc(siteHost())+'</b>")
     cache_before = "c&&Date.now()-c[0]<216e5?"
     cache_after = "c&&c[1]&&!c[1].locked&&Date.now()-c[0]<216e5?"
     assert main_script.count(cache_before) == 1
@@ -215,10 +215,10 @@ def main():
         text = remove_song_offer(localize(text))
         text = text.replace(
             '<a href="https://noelstamp.com/" target="_blank" rel="noopener noreferrer" class="ext">Stamp Calendar',
-            '<a href="https://newyear.games/?utm_source=adventwithfriends.com&amp;utm_medium=referral&amp;utm_campaign=nav&amp;ref=advent-nav" target="_blank" rel="noopener noreferrer" class="ext">NewYear.games',
+            '<a href="https://newyear.games/?utm_source=adventwithfriends.team&amp;utm_medium=referral&amp;utm_campaign=nav&amp;ref=advent-nav" target="_blank" rel="noopener noreferrer" class="ext">NewYear.games',
         )
         text = re.sub(r'<a\b[^>]*href=["\']https://x\.com/gefei55/?["\'][^>]*>\s*Follow the maker on X\s*</a>', "", text, flags=re.I)
-        text = text.replace('href="mailto:contact@adventwithfriends.com"', 'href="/help#ask"')
+        text = text.replace('href="mailto:contact@adventwithfriends.team"', 'href="/help#ask"')
         text = text.replace("</head>", '<link rel="stylesheet" href="/assets/fonts.css">\n</head>')
         # Source HTML only contains the empty comments container. Runtime fetches
         # target this deployment's /_e endpoint; public comment API data is never imported.
@@ -226,7 +226,7 @@ def main():
         return text
 
     sitemap = (source / "sitemap.xml").read_text()
-    paths = re.findall(r"<loc>https://adventwithfriends.com([^<]*)</loc>", sitemap)
+    paths = re.findall(r"<loc>https://adventwithfriends.team([^<]*)</loc>", sitemap)
     paths += ["/calendar", "/code"]
     pages = {}
     for path in dict.fromkeys(paths):

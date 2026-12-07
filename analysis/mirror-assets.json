@@ -1,144 +1,144 @@
 [
   {
-    "source": "https://adventwithfriends.com/_a/friends-advent-calendar-cover.c769104733.svg",
+    "source": "https://adventwithfriends.team/_a/friends-advent-calendar-cover.c769104733.svg",
     "local": "/assets/friends-advent-calendar-cover.c769104733.svg",
     "bytes": 38914,
     "sha256": "c769104733d402a6f76d76bb22536fdd67d2e184c0e0bb2f9124d4cbd84357fe"
   },
   {
-    "source": "https://adventwithfriends.com/_a/icon.14943f827e.svg",
+    "source": "https://adventwithfriends.team/_a/icon.14943f827e.svg",
     "local": "/assets/icon.14943f827e.svg",
     "bytes": 5538,
     "sha256": "14943f827e8a640cceaf7642a4b3fda8fb387623d492da372da55b78514f227c"
   },
   {
-    "source": "https://adventwithfriends.com/_a/song-sample.5c998b817d.mp3",
+    "source": "https://adventwithfriends.team/_a/song-sample.5c998b817d.mp3",
     "local": "/assets/song-sample.5c998b817d.mp3",
     "bytes": 182220,
     "sha256": "5c998b817d0dc086fa7e7a4161fb1e9172b42ca330bfcd128db34f3090561d98"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/ad-digital-calendar.43f8b4ee72.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/ad-digital-calendar.43f8b4ee72.webp",
     "local": "/assets/ad-digital-calendar.43f8b4ee72.webp",
     "bytes": 50416,
     "sha256": "43f8b4ee72ad2a74ca68d250328f0e9db74c8d8e0e63bf3d14832b5f1ec9d03c"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/cue-icon.223b61e3b0.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/cue-icon.223b61e3b0.webp",
     "local": "/assets/cue-icon.223b61e3b0.webp",
     "bytes": 2848,
     "sha256": "223b61e3b0a8e0bfc7e4fc999430599c4a908d18baf951b2238472556aee637b"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/favicon.04911595f8.ico",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/favicon.04911595f8.ico",
     "local": "/assets/favicon.04911595f8.ico",
     "bytes": 5671,
     "sha256": "04911595f811581e3a32fb530211cf7d48778740da01df94b6457f0fc28a19a8"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/gift-aurora.1672acc3f2.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/gift-aurora.1672acc3f2.webp",
     "local": "/assets/gift-aurora.1672acc3f2.webp",
     "bytes": 181872,
     "sha256": "1672acc3f2722521d634933300b3408b7077a6260d8a6625029af29d79352d92"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/gift-cocoa.0a0968ea20.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/gift-cocoa.0a0968ea20.webp",
     "local": "/assets/gift-cocoa.0a0968ea20.webp",
     "bytes": 191410,
     "sha256": "0a0968ea2056320a14b46c55883324c57b304b95e68bb377ee60be11d3997569"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/gift-crown.2ccbf35b6e.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/gift-crown.2ccbf35b6e.webp",
     "local": "/assets/gift-crown.2ccbf35b6e.webp",
     "bytes": 193466,
     "sha256": "2ccbf35b6ee402ec5581554c5f9e967be3a41340ae082fd8a57ece2e9395e382"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/gift-gingerhouse.7c0be46cc1.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/gift-gingerhouse.7c0be46cc1.webp",
     "local": "/assets/gift-gingerhouse.7c0be46cc1.webp",
     "bytes": 193458,
     "sha256": "7c0be46cc1704b864f049d5684168037251eaff3e44f5ae1d10977fb8536b362"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/gift-globe.cdd271fab4.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/gift-globe.cdd271fab4.webp",
     "local": "/assets/gift-globe.cdd271fab4.webp",
     "bytes": 162334,
     "sha256": "cdd271fab4676ff1fd9d36722acbb125942371b66689f165ccebc9186689a06f"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/gift-reindeer.4b681b9374.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/gift-reindeer.4b681b9374.webp",
     "local": "/assets/gift-reindeer.4b681b9374.webp",
     "bytes": 237862,
     "sha256": "4b681b93741c8e7d5b4c97d24aa587eadb59c7ab65f425009d9ae54c199955a7"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/gift-wreath.ddb8d8abb6.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/gift-wreath.ddb8d8abb6.webp",
     "local": "/assets/gift-wreath.ddb8d8abb6.webp",
     "bytes": 196252,
     "sha256": "ddb8d8abb67d36cfbb9f85830a9481818925670f4ddae89fafd6b8c6fde3f596"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/how-step-1.24f0f92d3a.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/how-step-1.24f0f92d3a.webp",
     "local": "/assets/how-step-1.24f0f92d3a.webp",
     "bytes": 73520,
     "sha256": "24f0f92d3a6de11aae3a231f1c84805ee34a4cdc480e22fe8403f91c2c5793ee"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/how-step-2.e7b1dcd98d.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/how-step-2.e7b1dcd98d.webp",
     "local": "/assets/how-step-2.e7b1dcd98d.webp",
     "bytes": 82880,
     "sha256": "e7b1dcd98d749ce817954767a8426ae86a31cda79fc2d0329c9a117785e661c4"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/how-step-3.8bcbc19051.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/how-step-3.8bcbc19051.webp",
     "local": "/assets/how-step-3.8bcbc19051.webp",
     "bytes": 65618,
     "sha256": "8bcbc19051ea94e17a24df083466b77132235c897e5091a5ffd26a2495ccdaef"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/how-step-4.6b6fc942e1.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/how-step-4.6b6fc942e1.webp",
     "local": "/assets/how-step-4.6b6fc942e1.webp",
     "bytes": 70446,
     "sha256": "6b6fc942e10bdcc136ee7e2a5a7479b3cdca371c10116829d6b059dd4f0bf021"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/icon-180.b4c9decc33.png",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/icon-180.b4c9decc33.png",
     "local": "/assets/icon-180.b4c9decc33.png",
     "bytes": 20980,
     "sha256": "b4c9decc33be630784b34004ae5da7485393bbffafbf3dbfd81ba9a383a6f9d0"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/icon-192.d7ac836a31.png",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/icon-192.d7ac836a31.png",
     "local": "/assets/icon-192.d7ac836a31.png",
     "bytes": 23080,
     "sha256": "d7ac836a316f3b6f544eeb5fbe85019075ceef3f7ca95e19bfb1fc509d095b9e"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/icon-512.920dfdf8df.png",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/icon-512.920dfdf8df.png",
     "local": "/assets/icon-512.920dfdf8df.png",
     "bytes": 74157,
     "sha256": "920dfdf8df1c40c50cf924eb78f92e24f2bf5b4e69895e342bc463934f167f57"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/icon-96.54b834a159.png",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/icon-96.54b834a159.png",
     "local": "/assets/icon-96.54b834a159.png",
     "bytes": 8393,
     "sha256": "54b834a1597e56a4050d96edf705febb61c7cdeeaf6782834eee34a8cea73ba5"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/room-bg-l.fad70ead25.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/room-bg-l.fad70ead25.webp",
     "local": "/assets/room-bg-l.fad70ead25.webp",
     "bytes": 303956,
     "sha256": "fad70ead258641142eb949d1b9b455710913e027a0a299fcfc019a336a7d3040"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/room-bg-p.b13d6f53b5.webp",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/room-bg-p.b13d6f53b5.webp",
     "local": "/assets/room-bg-p.b13d6f53b5.webp",
     "bytes": 172076,
     "sha256": "b13d6f53b5d7bc1ed4ff4562c6b3c48a22a9cde8c9106ffd640ccd2296a67a8e"
   },
   {
-    "source": "https://img.adventwithfriends.com/s_190u0o0m470s2n/share.d14331d0b2.png",
+    "source": "https://img.adventwithfriends.team/s_190u0o0m470s2n/share.d14331d0b2.png",
     "local": "/assets/share.d14331d0b2.png",
     "bytes": 339752,
     "sha256": "d14331d0b22acf51820223fb43aca3cbd978e46950034cd8452e3e43fd09807f"

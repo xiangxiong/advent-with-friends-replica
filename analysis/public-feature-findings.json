@@ -1,5 +1,5 @@
 {
-  "origin": "https://adventwithfriends.com",
+  "origin": "https://adventwithfriends.team",
   "observed_version": "v367",
   "source_bundle": "/_s/94b2eaba1257.js",
   "style_bundle": "/_s/b95059fc8ed5.css",
@@ -145,12 +145,12 @@
     "all randomized/conditional A/B branch behavior"
   ],
   "source_urls": [
-    "https://adventwithfriends.com/",
-    "https://adventwithfriends.com/help",
-    "https://adventwithfriends.com/pricing",
-    "https://adventwithfriends.com/games",
-    "https://adventwithfriends.com/changelog",
-    "https://adventwithfriends.com/sitemap.xml"
+    "https://adventwithfriends.team/",
+    "https://adventwithfriends.team/help",
+    "https://adventwithfriends.team/pricing",
+    "https://adventwithfriends.team/games",
+    "https://adventwithfriends.team/changelog",
+    "https://adventwithfriends.team/sitemap.xml"
   ],
   "feature_flags_observed": {
     "owner_link": "implemented in source, currently OKON=false",

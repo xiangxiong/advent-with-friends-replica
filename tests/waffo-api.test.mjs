@@ -4,7 +4,7 @@ import test from "node:test";
 import { verifyWebhook } from "@waffo/pancake-ts";
 import { handleReplicaApi } from "../lib/replica-api.ts";
 import { waffoProducts, usdDisplay, WAFFO_STORE_ID, WAFFO_STORE_SLUG } from "../lib/waffo-catalog.ts";
-import { handleWaffoPayments } from "../lib/waffo-payments.ts";
+import { handleWaffoPayments, waffoConfiguration } from "../lib/waffo-payments.ts";
 import { createTestClient, createTestEnvironment } from "./d1-fixture.mjs";
 
 function paymentFixture() {
@@ -65,6 +65,17 @@ function paymentFixture() {
   }
   return { client, deliver, event, sessions, close: fixture.close };
 }
+
+test("both public hosts use production payment configuration over HTTPS", () => {
+  const bindings = { WAFFO_ENVIRONMENT: "prod", WAFFO_MERCHANT_ID: "MER_fixture", WAFFO_PRIVATE_KEY: "fixture" };
+  for (const host of ["adventwithfriends.team", "www.adventwithfriends.team"]) {
+    assert.equal(waffoConfiguration(new URL(`https://${host}/_pay/products`), bindings)?.mode, "prod");
+    assert.equal(waffoConfiguration(new URL(`http://${host}/_pay/products`), bindings), null);
+    assert.equal(waffoConfiguration(new URL(`https://${host}/_pay/products`), { ...bindings, WAFFO_ENVIRONMENT: "test" }), null);
+  }
+  assert.equal(waffoConfiguration(new URL("https://replica.example.test"), bindings), null);
+  assert.equal(waffoConfiguration(new URL("https://replica.example.test"), { ...bindings, WAFFO_ENVIRONMENT: "test" })?.mode, "test");
+});
 
 test("all eight SKUs route to the correct checkout and fulfill once on verified payment", async () => {
   const fixture = paymentFixture();

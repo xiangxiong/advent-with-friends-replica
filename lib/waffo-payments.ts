@@ -23,7 +23,7 @@ type PaymentEnvironment = ReplicaEnvironment & WaffoBindings;
 type PaymentConfig = { mode: WaffoMode; merchantId: string; privateKey: string };
 type Input = Record<string, unknown>;
 
-const productionHost = "adventwithfriends.team";
+const productionHosts = new Set(["adventwithfriends.team", "www.adventwithfriends.team"]);
 const checkoutLifetimeSeconds = 15 * 60;
 const siteOrderId = /^aw_[a-f0-9-]{36}$/;
 const clientRequestKey = /^[a-zA-Z0-9_-]{12,100}$/;
@@ -32,8 +32,9 @@ const privateHeaders = { "Cache-Control": "no-store", "Referrer-Policy": "no-ref
 export function waffoConfiguration(url: URL, env: WaffoBindings): PaymentConfig | null {
   const mode = env.WAFFO_ENVIRONMENT;
   if ((mode !== "test" && mode !== "prod") || !env.WAFFO_MERCHANT_ID || !env.WAFFO_PRIVATE_KEY) return null;
-  if (mode === "prod" && (url.protocol !== "https:" || url.hostname !== productionHost)) return null;
-  if (mode === "test" && url.hostname === productionHost) return null;
+  const productionHost = productionHosts.has(url.hostname);
+  if (mode === "prod" && (url.protocol !== "https:" || !productionHost)) return null;
+  if (mode === "test" && productionHost) return null;
   return { mode, merchantId: env.WAFFO_MERCHANT_ID, privateKey: env.WAFFO_PRIVATE_KEY };
 }
 

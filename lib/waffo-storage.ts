@@ -177,7 +177,7 @@ export async function setWaffoCheckout(env: ReplicaEnvironment, orderId: string,
 export async function markWaffoOrderReview(env: ReplicaEnvironment, orderId: string, reason: string, providerOrderId?: string, eventId?: string): Promise<WaffoOrder | null> {
   // Never revoke or repeat an already delivered payment on an anomalous callback.
   await env.DB.batch([
-    env.DB.prepare("UPDATE waffo_orders SET status='review',review_reason=?,updated_at=?,paid_at=CASE WHEN ? IS NOT NULL THEN COALESCE(paid_at,?) ELSE paid_at END,event_id=COALESCE(event_id,?) WHERE id=? AND status!='paid'").bind(reason.slice(0, 200), Date.now(), providerOrderId || null, Date.now(), eventId || null, orderId),
+    env.DB.prepare("UPDATE waffo_orders SET status='review',review_reason=?,updated_at=?,paid_at=CASE WHEN ? IS NOT NULL THEN COALESCE(paid_at,?) ELSE paid_at END,event_id=COALESCE(event_id,?),provider_order_id=CASE WHEN provider_order_id IS NULL AND NOT EXISTS(SELECT 1 FROM waffo_orders other WHERE other.mode=waffo_orders.mode AND other.provider_order_id=? AND other.id!=waffo_orders.id) THEN ? ELSE provider_order_id END WHERE id=? AND status!='paid'").bind(reason.slice(0, 200), Date.now(), providerOrderId || null, Date.now(), eventId || null, providerOrderId || null, providerOrderId || null, orderId),
     env.DB.prepare("UPDATE waffo_reservations SET state='released' WHERE order_id=? AND state='held' AND EXISTS(SELECT 1 FROM waffo_orders WHERE id=? AND status='review')").bind(orderId, orderId),
   ]);
   return getWaffoOrder(env, orderId);

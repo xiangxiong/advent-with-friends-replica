@@ -363,6 +363,13 @@ export async function handleReplicaApi(request: Request, env: ReplicaEnvironment
       result = await postScore(env, identity, game, input);
     } else if (operation === "unscore") {
       if (request.method !== "POST") fail("method_not_allowed", "Use POST to remove a score.", 405);
+      if (game === "cal") {
+        const entry = await env.DB.prepare("SELECT score FROM replica_scores WHERE game='cal' AND scope=? AND session_id=?").bind(scopeValue(input.scope), identity.id).first<{ score: number }>();
+        if (entry) {
+          const linked = await env.DB.prepare("SELECT 1 AS yes FROM replica_records WHERE id=? AND game IN('door','gold') AND deleted_at IS NULL").bind(entry.score.toString(36).padStart(10, "0")).first();
+          if (linked) fail("entitlement_required", "Delete your note using its note controls instead of removing its calendar link.", 409);
+        }
+      }
       await env.DB.prepare("DELETE FROM replica_scores WHERE game=? AND scope=? AND session_id=?").bind(game, scopeValue(input.scope), identity.id).run();
       result = { ok: true };
     } else if (operation === "tally") {

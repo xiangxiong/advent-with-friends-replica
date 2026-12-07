@@ -56,6 +56,8 @@ test("verified snowflake fulfillment is atomic across duplicate events and publi
     await fulfillWaffoOrder(fixture.env, gold.id, "provider-gold-once", "event-gold");
     await fulfillWaffoOrder(fixture.env, gold.id, "provider-gold-once", "event-gold-again");
     assert.equal((await owner.request(`/_p/cal/board?scope=k:${cal}-gold`)).data.entries.length, 1);
+    assert.equal((await owner.request("/_p/cal/unscore", { scope: `k:${cal}-gold` })).status, 409);
+    assert.equal((await owner.request(`/_p/cal/board?scope=k:${cal}-gold`)).data.entries.length, 1);
     assert.equal((await getWaffoOrder(fixture.env, gold.id)).fulfillment.record_id, gold.fulfillment_id);
     assert.equal((await readSnowflakes(fixture.env, who)).paid, 20);
   } finally { fixture.close(); }

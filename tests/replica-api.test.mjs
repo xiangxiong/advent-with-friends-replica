@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { handleReplicaApi } from "../lib/replica-api.ts";
+import { getReplicaSession, handleReplicaApi } from "../lib/replica-api.ts";
+import { fulfillWaffoOrder, prepareWaffoOrder } from "../lib/waffo-storage.ts";
 import { createTestClient, createTestEnvironment } from "./d1-fixture.mjs";
 
 test("independent calendars, anonymous friends, boards and owner recovery", async () => {
@@ -115,6 +116,11 @@ test("preserves every published sticker and gift wrapping choice", async () => {
     const wraps = ["classic", "gold", "frost", "aurora", "cocoa", "wreath", "globe", "ginger", "crown", "deer"];
     for (const [index, wrap] of wraps.entries()) {
       const friend = createTestClient(handleReplicaApi, fixture.env);
+      await friend.request("/_p/me");
+      const identity = await getReplicaSession(new Request("https://replica.example.test", { headers: { cookie: friend.cookie } }), fixture.env);
+      const orderId = `style-funding-${index}`;
+      await prepareWaffoOrder(fixture.env, identity, { id: orderId, requestKey: orderId, sku: "sf20", providerProductId: "test-product", amount: 499, currency: "USD", mode: "test", expiresAt: Date.now() + 60_000, kind: "snowflakes", units: 20, returnPath: "/", bindingKey: "style-fixture-binding-0000" });
+      await fulfillWaffoOrder(fixture.env, orderId, `style-provider-${index}`, `style-event-${index}`);
       const icon = icons[index % icons.length];
       const created = await friend.request("/_p/door/rec", { data: { to: id, d: index + 1, from: "Robin", text: `A ${wrap} gift`, k: icon, w: wrap } });
       assert.equal(created.status, 200);

@@ -8,6 +8,13 @@
       "when": 1796395012566,
       "tag": "0000_sudden_master_chief",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796613876961,
+      "tag": "0001_waffo_orders",
+      "breakpoints": true
     }
   ]
 }

@@ -1,11 +1,13 @@
 /** Independent, persistent implementation of the public GFS browser protocol. */
+import { normalizeLegacyNoteSlots, readSnowflakes, storageError, WaffoStorageError } from "./waffo-storage";
 export interface ReplicaEnvironment { DB: D1Database }
-export interface ReplicaIdentity { id: string; name: string; createdAt: number; isNew: boolean; secure: boolean }
+export interface ReplicaIdentity { id: string; cookieKey: string; name: string; createdAt: number; isNew: boolean; secure: boolean }
 type JsonObject = Record<string, any>;
 interface StoredRecord {
   id: string; game: string; owner_id: string; data_json: string; secret_json: string;
   owner_key: string | null; calendar_id: string | null; door: number | null;
   request_key: string | null; created_at: number; updated_at: number; deleted_at: number | null;
+  note_slot: number | null;
 }
 interface ScoreRow { id: string; game: string; scope: string; session_id: string; name: string; score: number; created_at: number; updated_at: number }
 
@@ -41,22 +43,29 @@ async function secretDigest(id: string, field: string, value: unknown): Promise<
 /** Session helper shared with comments, support and optional-service adapters. */
 export async function getReplicaSession(request: Request, env: ReplicaEnvironment): Promise<ReplicaIdentity> {
   const cookie = /(?:^|;\s*)aw_session=([A-Za-z0-9_-]{32,80})(?:;|$)/.exec(request.headers.get("cookie") || "")?.[1];
-  const candidate = request.headers.get("x-gf-v") || cookie;
   const secure = new URL(request.url).protocol === "https:";
-  if (candidate && /^[A-Za-z0-9_-]{32,80}$/.test(candidate)) {
-    const row = await env.DB.prepare("SELECT id,name,created_at FROM replica_sessions WHERE id=?").bind(candidate).first<{ id: string; name: string; created_at: number }>();
-    if (row) return { id: row.id, name: row.name, createdAt: row.created_at, isNew: false, secure };
+  if (cookie) {
+    const row = await env.DB.prepare("SELECT id,cookie_key,name,created_at FROM replica_sessions WHERE cookie_key=?").bind(cookie).first<{ id: string; cookie_key: string; name: string; created_at: number }>();
+    if (row) return { id: row.id, cookieKey: row.cookie_key, name: row.name, createdAt: row.created_at, isNew: false, secure };
+    // One-time migration accepts only the old HttpOnly cookie, never the SDK's
+    // URL/header visitor id. Once claimed, that old id is permanently retired.
+    const migratedKey = randomToken();
+    const migrated = await env.DB.prepare("UPDATE replica_sessions SET cookie_key=? WHERE id=? AND cookie_key IS NULL").bind(migratedKey, cookie).run();
+    if (migrated.meta.changes) {
+      const legacy = await env.DB.prepare("SELECT id,name,created_at FROM replica_sessions WHERE cookie_key=?").bind(migratedKey).first<{ id: string; name: string; created_at: number }>();
+      if (legacy) return { id: legacy.id, cookieKey: migratedKey, name: legacy.name, createdAt: legacy.created_at, isNew: false, secure };
+    }
   }
-  const id = randomToken();
+  const id = randomToken(), cookieKey = randomToken();
   const now = Date.now();
-  await env.DB.prepare("INSERT INTO replica_sessions(id,name,created_at,updated_at) VALUES(?,?,?,?)").bind(id, "", now, now).run();
-  return { id, name: "", createdAt: now, isNew: true, secure };
+  await env.DB.prepare("INSERT INTO replica_sessions(id,cookie_key,name,created_at,updated_at) VALUES(?,?,?,?,?)").bind(id, cookieKey, "", now, now).run();
+  return { id, cookieKey, name: "", createdAt: now, isNew: true, secure };
 }
 
 export function replicaJson(data: unknown, identity: ReplicaIdentity, status = 200): Response {
   return Response.json(data, { status, headers: {
     "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "x-gf-v": identity.id,
-    "Set-Cookie": `${COOKIE}=${identity.id}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${identity.secure ? "; Secure" : ""}`,
+    "Set-Cookie": `${COOKIE}=${identity.cookieKey}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${identity.secure ? "; Secure" : ""}`,
   } });
 }
 export async function readReplicaKV<T>(env: ReplicaEnvironment, key: string, fallback: T): Promise<T> {
@@ -151,9 +160,10 @@ function validateRecordData(game: string, input: unknown): JsonObject {
 async function createRecord(env: ReplicaEnvironment, identity: ReplicaIdentity, game: string, input: JsonObject): Promise<JsonObject> {
   const key = typeof input.k === "string" && /^[A-Za-z0-9_-]{1,100}$/.test(input.k) ? input.k : null;
   if (key) {
-    const existing = await env.DB.prepare("SELECT id,created_at,owner_key FROM replica_records WHERE owner_id=? AND game=? AND request_key=? AND deleted_at IS NULL").bind(identity.id, game, key).first<{ id: string; created_at: number; owner_key: string | null }>();
-    if (existing) return { id: existing.id, created_at: existing.created_at, ...(input.owner_key && existing.owner_key ? { owner_key: existing.owner_key } : {}) };
+    const existing = await env.DB.prepare("SELECT id,created_at,owner_key,note_slot FROM replica_records WHERE owner_id=? AND game=? AND request_key=? AND deleted_at IS NULL").bind(identity.id, game, key).first<{ id: string; created_at: number; owner_key: string | null; note_slot: number | null }>();
+    if (existing) return { id: existing.id, created_at: existing.created_at, ...(existing.note_slot != null ? { note_slot: existing.note_slot, credits: await readSnowflakes(env, identity) } : {}), ...(input.owner_key && existing.owner_key ? { owner_key: existing.owner_key } : {}) };
   }
+  if (game === "gold") fail("entitlement_required", "Golden calendars must be completed through verified checkout.", 409);
   const data = validateRecordData(game, input.data);
   if (["door", "song", "gold"].includes(game)) await getRecord(env, "cal", data.to);
   const id = recordId();
@@ -163,13 +173,16 @@ async function createRecord(env: ReplicaEnvironment, identity: ReplicaIdentity, 
   const values = [id, game, identity.id, JSON.stringify(data), JSON.stringify(secret), ownerKey, game === "door" ? data.to : null, game === "door" ? data.d : null, key, now, now];
   try {
     if (game === "door") {
-      const result = await env.DB.prepare("INSERT INTO replica_records(id,game,owner_id,data_json,secret_json,owner_key,calendar_id,door,request_key,created_at,updated_at) SELECT ?,?,?,?,?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM replica_records WHERE game='door' AND calendar_id=? AND owner_id=? AND deleted_at IS NULL)<3").bind(...values, data.to, identity.id).run();
-      if (!result.meta.changes) fail("slots_full", "You have already filled three doors on this calendar.", 409);
+      await normalizeLegacyNoteSlots(env, data.to, identity.id);
+      const result = await env.DB.prepare("INSERT INTO replica_records(id,game,owner_id,data_json,secret_json,owner_key,calendar_id,door,request_key,created_at,updated_at,note_slot) SELECT ?,?,?,?,?,?,?,?,?,?,?,s.slot FROM (SELECT 0 AS slot UNION ALL SELECT 1 UNION ALL SELECT 2) s WHERE NOT EXISTS(SELECT 1 FROM replica_records WHERE game='door' AND calendar_id=? AND owner_id=? AND note_slot=s.slot AND deleted_at IS NULL) AND NOT EXISTS(SELECT 1 FROM waffo_reservations WHERE kind='door' AND calendar_id=? AND session_id=? AND note_slot=s.slot AND state='held' AND expires_at>?) ORDER BY s.slot LIMIT 1").bind(...values, data.to, identity.id, data.to, identity.id, now).run();
+      if (!result.meta.changes) fail("slots_full", "Your three note slots are already filled or in checkout.", 409);
     } else {
       await env.DB.prepare("INSERT INTO replica_records(id,game,owner_id,data_json,secret_json,owner_key,calendar_id,door,request_key,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)").bind(...values).run();
     }
   } catch (error) {
     if (error instanceof ApiError) throw error;
+    const paymentError = storageError(error);
+    if (paymentError) throw paymentError;
     if (/unique|constraint/i.test(String(error))) {
       if (key) {
         const existing = await env.DB.prepare("SELECT id,created_at FROM replica_records WHERE owner_id=? AND game=? AND request_key=? AND deleted_at IS NULL").bind(identity.id, game, key).first();
@@ -179,7 +192,8 @@ async function createRecord(env: ReplicaEnvironment, identity: ReplicaIdentity, 
     }
     throw error;
   }
-  return { id, created_at: now, ...(ownerKey ? { owner_key: ownerKey } : {}) };
+  const slot = game === "door" ? await env.DB.prepare("SELECT note_slot FROM replica_records WHERE id=?").bind(id).first<{ note_slot: number }>() : null;
+  return { id, created_at: now, ...(slot ? { note_slot: slot.note_slot, credits: await readSnowflakes(env, identity) } : {}), ...(ownerKey ? { owner_key: ownerKey } : {}) };
 }
 
 async function deleteRecord(env: ReplicaEnvironment, record: StoredRecord): Promise<void> {
@@ -243,6 +257,8 @@ async function recordRoute(request: Request, env: ReplicaEnvironment, identity: 
   if (action === "update") {
     const previous = object(JSON.parse(record.data_json));
     const patch = object(input.data);
+    if (game === "gold" && Object.keys(patch).length) fail("entitlement_required", "A purchased golden gift cannot be moved or modified.", 409);
+    if (game === "door" && patch.w != null && (patch.w || "classic") !== (previous.w || "classic")) fail("entitlement_required", "Choose gift wrapping when writing the note.", 409);
     if (game === "cal" && patch.name && patch.name !== previous.name) fail("bad_request", "A calendar name cannot be changed after creation.");
     const data = validateRecordData(game, { ...previous, ...patch });
     const secret = { ...object(JSON.parse(record.secret_json)), ...await hashSecrets(id, object(input.secret)) };
@@ -266,7 +282,7 @@ async function scoreBoard(env: ReplicaEnvironment, identity: ReplicaIdentity, ga
   return { game, scope, order: "desc", unit: game === "cal" ? "note" : "points", players: count?.count || 0, entries: rows.results.map((row, i) => entry(row, i)), me: mine ? entry(mine) : null };
 }
 async function postScore(env: ReplicaEnvironment, identity: ReplicaIdentity, game: string, input: JsonObject): Promise<JsonObject> {
-  const scope = scopeValue(input.scope);
+  let scope = scopeValue(input.scope);
   if (!Number.isSafeInteger(input.score) || input.score < 0) fail("bad_request", "Choose a valid score.");
   let name = identity.name || defaultName(identity);
   if (game === "cal") {
@@ -278,6 +294,11 @@ async function postScore(env: ReplicaEnvironment, identity: ReplicaIdentity, gam
     const data = object(JSON.parse(note.data_json));
     if (data.to !== (match[1] || match[2])) fail("bad_request", "That note belongs to a different calendar.");
     await getRecord(env, "cal", data.to);
+    if (note.game === "door") {
+      await normalizeLegacyNoteSlots(env, data.to, identity.id);
+      const canonical = await env.DB.prepare("SELECT note_slot FROM replica_records WHERE id=?").bind(note.id).first<{ note_slot: number }>();
+      if (canonical?.note_slot != null) scope = canonical.note_slot === 0 ? `rec:${data.to}` : `k:${data.to}-${canonical.note_slot + 1}`;
+    }
     name = data.anon ? "Anonymous" : text(data.from, 40);
     const old = await env.DB.prepare("SELECT score FROM replica_scores WHERE game=? AND scope=? AND session_id=?").bind(game, scope, identity.id).first<{ score: number }>();
     if (old && old.score !== input.score) fail("slots_full", "You have already filled this slot.", 409);
@@ -360,7 +381,9 @@ export async function handleReplicaApi(request: Request, env: ReplicaEnvironment
     else fail("not_found", "This endpoint could not be found.", 404);
     return replicaJson(result, identity);
   } catch (error) {
-    if (error instanceof ApiError) return replicaJson({ error: error.code, message: error.message }, identity, error.status);
+    if (error instanceof ApiError || error instanceof WaffoStorageError) return replicaJson({ error: error.code, message: error.message }, identity, error.status);
+    const paymentError = storageError(error);
+    if (paymentError) return replicaJson({ error: paymentError.code, message: paymentError.message }, identity, paymentError.status);
     console.error("replica-api request failed", error instanceof Error ? error.message : "unknown error");
     return replicaJson({ error: "busy", message: "We could not save that just now. Please try again." }, identity, 503);
   }

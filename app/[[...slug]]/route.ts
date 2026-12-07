@@ -2,6 +2,7 @@ import { env } from "cloudflare:workers";
 import pages from "@/lib/site-pages.json";
 import { getReplicaSession, handleReplicaApi, replicaJson } from "@/lib/replica-api";
 import { handleReplicaExtras } from "@/lib/replica-extras";
+import { handleWaffoPayments } from "@/lib/waffo-payments";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,14 @@ const PVUV_ANALYTICS_SCRIPT = '<script defer src="https://www.pvuv.ai/f.js" data
 async function handle(request: Request): Promise<Response> {
   const url = new URL(request.url);
   if (env.DB) {
-    const bindings = { DB: env.DB };
+    const bindings = {
+      DB: env.DB,
+      WAFFO_ENVIRONMENT: env.WAFFO_ENVIRONMENT,
+      WAFFO_MERCHANT_ID: env.WAFFO_MERCHANT_ID,
+      WAFFO_PRIVATE_KEY: env.WAFFO_PRIVATE_KEY,
+    };
+    const payment = await handleWaffoPayments(request, bindings);
+    if (payment) return payment;
     const extra = await handleReplicaExtras(request, bindings);
     if (extra) return extra;
     const response = await handleReplicaApi(request, bindings);

@@ -4,8 +4,10 @@ import {
   writeReplicaKV,
 } from "./replica-api";
 import catalog from "./replica-products.json";
+import { readSnowflakes } from "./waffo-storage";
+import { waffoConfiguration, type WaffoBindings } from "./waffo-payments";
 
-type ReplicaEnvironment = { DB: D1Database };
+type ReplicaEnvironment = { DB: D1Database } & WaffoBindings;
 type Session = Awaited<ReturnType<typeof getReplicaSession>>;
 type CommentRecord = {
   id: string;
@@ -350,20 +352,30 @@ export async function handleReplicaExtras(
     }
     if (path === "/_t") return await ticketRoutes(request, env);
     if (path === "/_auth/me") {
-      return json({
+      const payment = waffoConfiguration(url, env);
+      const identity = payment ? await getReplicaSession(request, env) : null;
+      const snowflakes = identity ? await readSnowflakes(env, identity) : { total: 0, free: 0, paid: 0 };
+      const data = {
         logged_in: false,
         login_url: "/_auth/google/start?next=" + encodeURIComponent(url.searchParams.get("next") || "/"),
         paused: { ai: false, pay: false },
         checkin_on: false,
-        credits: 0,
-        credits_detail: { gift: 0, paid: 0, sub: 0 },
+        credits: snowflakes.paid,
+        credits_detail: { gift: 0, paid: snowflakes.paid, sub: 0 },
+        ...(identity && { snowflakes }),
         features: [],
         plan: null,
         level: 0,
-      });
+      };
+      return identity ? replicaJson(data, identity) : json(data);
     }
     if (path === "/_auth/logout") return json({ ok: true });
-    if (path === "/_auth/credits") return json({ history: [], credits: 0 });
+    if (path === "/_auth/credits") {
+      if (!waffoConfiguration(url, env)) return json({ history: [], credits: 0 });
+      const identity = await getReplicaSession(request, env);
+      const snowflakes = await readSnowflakes(env, identity);
+      return replicaJson({ history: [], credits: snowflakes.paid, snowflakes }, identity);
+    }
     if (path === "/_auth/credits/unlocked") return json({ unlocked: {} });
     if (path === "/_auth/credits/spend") {
       return failure("not_enough_credits", "There are no purchased credits on this site. No credits were charged.", 409);

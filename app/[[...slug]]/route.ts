@@ -6,6 +6,12 @@ import { handleWaffoPayments } from "@/lib/waffo-payments";
 
 export const dynamic = "force-dynamic";
 
+const GOOGLE_TAG_MANAGER = `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N84PKB9M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>`;
 const PVUV_ANALYTICS_SCRIPT = '<script defer src="https://www.pvuv.ai/f.js" data-site="CVDf9ETc" data-api="https://in.pvuv.ai"></script>';
 
 async function handle(request: Request): Promise<Response> {
@@ -34,6 +40,7 @@ async function handle(request: Request): Promise<Response> {
   if (source) {
     const html = source
       .replaceAll("https://adventwithfriends.team", url.origin)
+      .replace("<head>", `<head>\n${GOOGLE_TAG_MANAGER}`)
       .replace("</head>", `${PVUV_ANALYTICS_SCRIPT}\n</head>`);
     const headers = new Headers({
       "content-type": "text/html; charset=utf-8",

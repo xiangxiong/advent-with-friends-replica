@@ -87,11 +87,17 @@ async function fulfillment(order: Order, item: Item): Promise<string> {
 
 export async function GET(request: Request): Promise<Response> {
   if (!allowed(request)) return unavailable();
-  const url = new URL(request.url), batchId = url.searchParams.get("nonce") || nonce();
+  const url = new URL(request.url), requestedBatch = url.searchParams.get("nonce");
+  const batchId = requestedBatch || nonce();
   if (!/^[a-f0-9]{32}$/.test(batchId)) return unavailable();
   const owner = await actor(request);
-  const batch = await readReplicaKV<Batch | null>({ DB: env.DB! }, key(owner, batchId), null);
+  const database = { DB: env.DB! };
+  const stateKey = key(owner, batchId);
+  const batch = requestedBatch
+    ? await readReplicaKV<Batch | null>(database, stateKey, null)
+    : { owner, created: Date.now(), items: {} as Batch["items"] };
   if (batch && batch.owner !== owner) return unavailable();
+  if (!requestedBatch && batch) await writeReplicaKV(database, stateKey, batch);
   const rows = await Promise.all(skus.map(async (sku) => {
     const product = resolveWaffoProduct(sku)!, item = batch?.items[sku];
     const order = await orderFor(batchId, sku, item);
@@ -109,7 +115,6 @@ export async function GET(request: Request): Promise<Response> {
 
 export async function POST(request: Request): Promise<Response> {
   if (!allowed(request)) return unavailable();
-  if (request.headers.get("Origin") !== origin) return new Response("Forbidden", { status: 403, headers });
   if (!/^application\/x-www-form-urlencoded(?:;|$)/i.test(request.headers.get("Content-Type") || "") ||
       Number(request.headers.get("Content-Length") || 0) > 2048) return new Response("Invalid form", { status: 400, headers });
   const raw = await request.text();
@@ -117,9 +122,10 @@ export async function POST(request: Request): Promise<Response> {
   const batchId = new URLSearchParams(raw).get("nonce") || "";
   if (!/^[a-f0-9]{32}$/.test(batchId)) return unavailable();
   const owner = await actor(request), stateKey = key(owner, batchId);
-  let batch = await readReplicaKV<Batch | null>({ DB: env.DB! }, stateKey, null);
-  if (batch && batch.owner !== owner) return unavailable();
-  if (!batch) batch = { owner, created: Date.now(), items: {} };
+  // The preview browser can use an opaque Origin. Require the unpredictable
+  // batch issued by our GET to the same authenticated owner.
+  const batch = await readReplicaKV<Batch | null>({ DB: env.DB! }, stateKey, null);
+  if (!batch || batch.owner !== owner || Date.now() - batch.created > 25 * 60 * 1000) return unavailable();
   const state = batch;
   const save = () => writeReplicaKV({ DB: env.DB! }, stateKey, state);
   const lockKey = stateKey + ":lock";

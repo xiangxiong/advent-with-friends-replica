@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 // Temporary acceptance surface. Remove this entire route before production.
 const origin = "https://advent-friends-replica-k7m4.xx0903041.chatgpt.site";
-const pathname = "/__waffo-acceptance";
+const pathname = "/waffo-acceptance";
 const skus = ["sf20", "sf45", "sf100", "wp1g", "wp1f", "wp1a", "wp2a", "g799"] as const;
 type Sku = typeof skus[number];
 type Item = { session?: string; calendar?: string; error?: string };

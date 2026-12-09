@@ -215,7 +215,7 @@ def main():
         text = remove_song_offer(localize(text))
         text = text.replace(
             '<a href="https://noelstamp.com/" target="_blank" rel="noopener noreferrer" class="ext">Stamp Calendar',
-            '<a href="https://newyear.games/?utm_source=adventwithfriends.team&amp;utm_medium=referral&amp;utm_campaign=nav&amp;ref=advent-nav" target="_blank" rel="noopener noreferrer" class="ext">NewYear.games',
+            '<a href="https://christmaspfp.app/" target="_blank" rel="noopener noreferrer" class="ext">Christmas Photo',
         )
         text = re.sub(r'<a\b[^>]*href=["\']https://x\.com/gefei55/?["\'][^>]*>\s*Follow the maker on X\s*</a>', "", text, flags=re.I)
         text = text.replace('href="mailto:contact@adventwithfriends.team"', 'href="/help#ask"')
